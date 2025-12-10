@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($user['role'] === 'admin') {
                     $response['redirect'] = '/newatmin/admin-lte/dist/forms/generalht.php';
                 } else {
-                    $response['redirect'] = 'index.php';
+                    $response['redirect'] = 'indexlog.php';
                 }
             } else {
                 $response['message'] = 'Password salah!';

@@ -115,7 +115,7 @@ $conn->close();
             </button>
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <div class="navbar-nav ms-auto py-0">
-                    <a href="index.php" class="nav-item nav-link">Home</a>
+                    <a href="indexlog.php" class="nav-item nav-link">Home</a>
                     <a href="about.php" class="nav-item nav-link">About</a>
                     <a href="favorites.php" class="nav-item nav-link">Favorites</a>
                     <a href="blog.php" class="nav-item nav-link">Wishlist</a>

@@ -1,4 +1,5 @@
 <?php
+session_start();
 require_once 'db_conf.php';
 
 // Query 6 destinasi dengan rating tertinggi
@@ -24,7 +25,7 @@ if ($result) {
 
 // Ambil ulasan yang sudah diterima (approved) untuk ditampilkan di testimonial
 $testi_sql = "SELECT u.id_ulasan, u.ulasan AS komentar, u.rating, u.created_at,
-                          us.nama_lengkap AS nama_user, d.nama_destinasi, k.nama_kota
+                      us.nama_lengkap AS nama_user, d.nama_destinasi, k.nama_kota
                FROM ulasan u
                LEFT JOIN users us ON u.id_user = us.id_user
                LEFT JOIN destinasi d ON u.id_destinasi = d.id_destinasi
@@ -73,7 +74,6 @@ if ($testi_result) {
     </head>
 
     <body>
-
         <!-- Spinner Start -->
         <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
             <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
@@ -81,7 +81,28 @@ if ($testi_result) {
             </div>
         </div>
         <!-- Spinner End -->
+         <!-- Topbar Start -->
+        <div class="container-fluid bg-primary px-5 d-none d-lg-block">
+            <div class="row gx-0">
+                <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
+                    <div class="d-inline-flex align-items-center" style="height: 45px;">
 
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <div class="d-inline-flex align-items-center" style="height: 45px;">
+                        <div class="dropdown">
+                            <a href="#" class="dropdown-toggle text-light" data-bs-toggle="dropdown"><small><i class="fa fa-user me-2"></i> <?php echo $_SESSION['user_name'] ?? 'User'; ?></small></a>
+                            <div class="dropdown-menu rounded">
+                                <a href="profile.php" class="dropdown-item"><i class="fas fa-user me-2"></i> Profile</a>
+                                <a href="php/logout.php" class="dropdown-item"><i class="fas fa-power-off me-2"></i> Log Out</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Topbar End -->
         <!-- Navbar & Hero Start -->
         <div class="container-fluid position-relative p-0">
             <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
@@ -91,21 +112,16 @@ if ($testi_result) {
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                     <span class="fa fa-bars"></span>
                 </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav ms-auto py-0">
-                        <a href="indexnolog.php" class="nav-item nav-link">Home</a>
-                        <a href="about.php" class="nav-item nav-link">About</a>
-                        <a href="login.php" class="nav-item nav-link">Favorites</a>
-                        <a href="login.php" class="nav-item nav-link">Wishlist</a>
-                        <a href="login.php" class="nav-item nav-link">Destination</a>
+                <div class=\"collapse navbar-collapse\" id=\"navbarCollapse\">
+                    <div class=\"navbar-nav ms-auto py-0\">
+                        <a href=\"indexlog.php\" class=\"nav-item nav-link active\">Home</a>
+                        <a href=\"about.php\" class=\"nav-item nav-link\">About</a>
+                        <a href=\"favorites.php\" class=\"nav-item nav-link\">Favorites</a>
+                        <a href=\"blog.php\" class=\"nav-item nav-link\">Wishlist</a>
+                        <a href=\"destination.php\" class=\"nav-item nav-link\">Destination</a>
                       </div>
                 </div>
-
-    <div class="menu">
-      <a href="login.php" class="login">Log In</a>
-      <a href="Register.php" class="register">Sign Up</a>
-    </div>
-    </nav>
+  </nav>
 
             <!-- Carousel Start -->
             <div class="carousel-header">
@@ -124,7 +140,7 @@ if ($testi_result) {
                                     <h1 class="display-2 text-capitalize text-white mb-4">Telusuri Keindahan Alam Jawa Tengah</h1>
                                     <p class="mb-5 fs-5">
                                     <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="login.php">Discover Now</a>
+                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="destination.php">Discover Now</a>
                                     </div>
                                 </div>
                             </div>
@@ -137,7 +153,7 @@ if ($testi_result) {
                                     <h1 class="display-2 text-capitalize text-white mb-4">Temukan Tur Sempurna Anda di JelajahJateng</h1>
                                     <p class="mb-5 fs-5">
                                     <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="login.php">Discover Now</a>
+                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="destination.php">Discover Now</a>
                                     </div>
                                 </div>
                             </div>
@@ -151,7 +167,7 @@ if ($testi_result) {
                                     <p class="mb-5 fs-5">
                                          </p>
                                     <div class="d-flex align-items-center justify-content-center">
-                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="login.php">Discover Now</a>
+                                        <a class="btn-hover-bg btn btn-primary rounded-pill text-white py-3 px-5" href="destination.php">Discover Now</a>
                                     </div>
                                 </div>
                             </div>
@@ -218,7 +234,7 @@ yang update  guna mewujudkan pengalaman menyenangkan, inspiratif dan berwawasan.
                             $stars_empty = 5 - $stars_filled;
                             ?>
                             <div class="col-lg-4 col-md-6">
-                                <a href="login.php" class="destination-card-link">
+                                <a href="detail.php?id=<?php echo $dest['id_destinasi']; ?>" class="destination-card-link">
                                     <div class="destination-img">
                                         <img class="img-fluid rounded w-100" src="<?php echo $dest['gambar']; ?>" alt="<?php echo $dest['nama_destinasi']; ?>" style="height: 250px; object-fit: cover;">
                                         <div class="destination-overlay p-4">
@@ -248,7 +264,7 @@ yang update  guna mewujudkan pengalaman menyenangkan, inspiratif dan berwawasan.
         </div>
     </div>
 </div>
-<!-- Destination End -->
+        <!-- Destination End -->
 
         <!-- Testimonial Start -->
         <div class="container-fluid testimonial py-5">
@@ -290,6 +306,7 @@ yang update  guna mewujudkan pengalaman menyenangkan, inspiratif dan berwawasan.
                             </div>
                         </div>
                     <?php endif; ?>
+                </div>
             </div>
         </div>
          </div>

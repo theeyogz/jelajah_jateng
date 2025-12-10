@@ -24,15 +24,3 @@ function close_connection($conn) {
     $conn->close();
 }
 ?>
-<?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "jelajah_jateng";  // ⬅️ INI YANG NENTUIN MASUK KE DATABASE MANA
-
-$conn = mysqli_connect($host, $user, $pass, $db);
-
-if (!$conn) {
-    die("Koneksi gagal: " . mysqli_connect_error());
-}
-?>

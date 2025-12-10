@@ -81,7 +81,7 @@ $role = $_SESSION['user_role'] ?? 'user';
     <!-- Navbar & Hero Start -->
     <div class="container-fluid position-relative p-0">
         <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
-            <a href="index.php" class="navbar-brand p-0">
+            <a href="indexlog.php" class="navbar-brand p-0">
                 <img class="loogo" src="img/Jelajah Jateng.png" alt="Logo">
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -89,7 +89,7 @@ $role = $_SESSION['user_role'] ?? 'user';
             </button>
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <div class="navbar-nav ms-auto py-0">
-                    <a href="index.php" class="nav-item nav-link">Home</a>
+                    <a href="indexlog.php" class="nav-item nav-link">Home</a>
                     <a href="about.php" class="nav-item nav-link">About</a>
                     <a href="favorites.php" class="nav-item nav-link">Favorites</a>
                     <a href="blog.php" class="nav-item nav-link">Wishlist</a>
@@ -103,7 +103,7 @@ $role = $_SESSION['user_role'] ?? 'user';
             <div class="container text-center py-5" style="max-width: 900px;">
                 <h3 class="text-white display-3 mb-4">My Profile</h3>
                 <ol class="breadcrumb justify-content-center mb-0">
-                    <li class="breadcrumb-item"><a href="index.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="indexlog.php">Home</a></li>
                     <li class="breadcrumb-item active text-white">Profile</li>
                 </ol>    
             </div>

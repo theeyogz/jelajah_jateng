@@ -1,8 +1,8 @@
 <?php
 
-define('DB_HOST', 'sql104.byetcluster.com');
+define('DB_HOST', 'sql104.infinityfree.com');
 define('DB_USER', 'if0_40650985');
-define('DB_PASS', '');
+define('DB_PASS', 'Yogaainur776776');
 define('DB_NAME', 'if0_40650985_jelajah_jateng');
 
 // Membuat koneksi

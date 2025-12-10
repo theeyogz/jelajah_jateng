@@ -131,7 +131,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="collapse navbar-collapse" id="navbarCollapse">
                   <div class="navbar-nav ms-auto py-0">
                     <?php if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true): ?>
-                      <a href="index.php" class="nav-item nav-link">Home</a>
+                      <a href="indexlog.php" class="nav-item nav-link">Home</a>
                       <a href="about.php" class="nav-item nav-link">About</a>
                       <a href="favorites.php" class="nav-item nav-link">Favorites</a>
                       <a href="blog.php" class="nav-item nav-link active">Wishlist</a>
@@ -158,7 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="container text-center py-5" style="max-width: 900px;">
                 <h3 class="text-white display-3 mb-4">Wishlist</h1>
                 <ol class="breadcrumb justify-content-center mb-0">
-                    <li class="breadcrumb-item"><a href="index.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="indexlog.php">Home</a></li>
                     <li class="breadcrumb-item active text-white">Wishlist</li>
                 </ol>    
             </div>

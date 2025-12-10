@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($user['role'] === 'admin') {
                     header("Location: /newatmin/admin-lte/dist/forms/generalht.php");
                 } else {
-                    header("Location: index.php");
+                    header("Location: indexlog.php");
                 }
                 exit();
             } else {
