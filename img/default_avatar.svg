@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Simple solid-circle default avatar (no gradient) -->
+  <rect width="120" height="120" rx="20" fill="#13357B" />
+  <g transform="translate(20,18)" fill="#ffffff">
+    <!-- head -->
+    <circle cx="40" cy="28" r="20" />
+    <!-- body -->
+    <path d="M3 92c4-20 20-32 37-32s33 12 37 32H3z" />
+  </g>
+</svg>
