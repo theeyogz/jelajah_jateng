@@ -439,17 +439,29 @@ ALTER TABLE `ulasan`
   ADD CONSTRAINT `fk_user_ulasan` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON UPDATE CASCADE;
 COMMIT;
 
--- Buat tabel wishlist
-CREATE TABLE IF NOT EXISTS wishlist (
-  id_wishlist INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
-  destinasi VARCHAR(100) NOT NULL,
-  alamat VARCHAR(255) NOT NULL,
-  tanggal_kunjungan DATE NOT NULL,
-  kategori VARCHAR(50) NOT NULL,
-  estimasi_harga INT(11) UNSIGNED NOT NULL,
-  message TEXT DEFAULT NULL,
-  PRIMARY KEY (id_wishlist)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+--
+-- Table structure for table `wishlist`
+--
+
+CREATE TABLE `wishlist` (
+  `id_wishlist` int(11) NOT NULL AUTO_INCREMENT,
+  `id_user` int(11) NOT NULL,
+  `destinasi` varchar(255) NOT NULL,
+  `alamat` varchar(255) NOT NULL,
+  `tanggal_kunjungan` date NOT NULL,
+  `kategori` varchar(100) NOT NULL,
+  `estimasi_harga` int(11) NOT NULL,
+  `message` text DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id_wishlist`),
+  KEY `fk_wishlist_user` (`id_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Constraints for table `wishlist`
+--
+ALTER TABLE `wishlist`
+  ADD CONSTRAINT `fk_wishlist_user` FOREIGN KEY (`id_user`) REFERENCES `users` (`id_user`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

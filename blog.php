@@ -10,6 +10,14 @@ error_reporting(E_ALL);
 // PROSES SIMPAN KE DATABASE
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // Cek apakah user sudah login
+    if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+        echo "<script>alert('Silakan login terlebih dahulu!'); window.location.href='login.php';</script>";
+        exit();
+    }
+
+    $id_user = $_SESSION['user_id'];
+
     // ambil data dari form
     $destinasi      = $_POST['destinasi'] ?? '';
     $alamat         = $_POST['alamat'] ?? '';
@@ -22,8 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($destinasi && $alamat && $tanggal && $kategori && $estimasi_harga) {
 
         $sql = "INSERT INTO wishlist 
-                (destinasi, alamat, tanggal_kunjungan, kategori, estimasi_harga, message)
+                (id_user, destinasi, alamat, tanggal_kunjungan, kategori, estimasi_harga, message)
                 VALUES (
+                    ".(int)$id_user.",
                     '".mysqli_real_escape_string($conn, $destinasi)."',
                     '".mysqli_real_escape_string($conn, $alamat)."',
                     '".mysqli_real_escape_string($conn, $tanggal)."',
@@ -205,26 +214,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     margin-top:20px;">
 
 <?php
-$sql = "SELECT * FROM wishlist ORDER BY tanggal_kunjungan DESC"; // ganti sesuai poin 1
-$result = mysqli_query($conn, $sql);
+// Pastikan user sudah login
+if (isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true) {
+    $id_user = $_SESSION['user_id'];
+    $sql = "SELECT * FROM wishlist WHERE id_user = ".(int)$id_user." ORDER BY tanggal_kunjungan DESC";
+    $result = mysqli_query($conn, $sql);
 
-if (!$result) {
-    echo "<p style='color:red'>Query gagal: " . mysqli_error($conn) . "</p>";
-} elseif (mysqli_num_rows($result) == 0) {
-    echo "<p>Belum ada catatan.</p>";
-} else {
-    while ($row = mysqli_fetch_assoc($result)) {
-        ?>
-        <div class="note-box" style="border:1px solid #ccc; padding:10px; margin:10px; border-radius:10px;">
-          <h4><?= htmlspecialchars($row['destinasi']) ?></h4>
-          <p><b>Alamat:</b> <?= htmlspecialchars($row['alamat']) ?></p>
-          <p><b>Tanggal:</b> <?= htmlspecialchars($row['tanggal_kunjungan']) ?></p>
-          <p><b>Kategori:</b> <?= htmlspecialchars($row['kategori']) ?></p>
-          <p><b>Estimasi Harga:</b> <?= htmlspecialchars($row['estimasi_harga']) ?></p>
-          <p><b>Pesan:</b> <?= nl2br(htmlspecialchars($row['message'])) ?></p>
-        </div>
-        <?php
+    if (!$result) {
+        echo "<p style='color:red'>Query gagal: " . mysqli_error($conn) . "</p>";
+    } elseif (mysqli_num_rows($result) == 0) {
+        echo "<p>Belum ada catatan.</p>";
+    } else {
+        while ($row = mysqli_fetch_assoc($result)) {
+            ?>
+            <div class="note-box" style="border:1px solid #ccc; padding:10px; margin:10px; border-radius:10px;">
+              <h4><?= htmlspecialchars($row['destinasi']) ?></h4>
+              <p><b>Alamat:</b> <?= htmlspecialchars($row['alamat']) ?></p>
+              <p><b>Tanggal:</b> <?= htmlspecialchars($row['tanggal_kunjungan']) ?></p>
+              <p><b>Kategori:</b> <?= htmlspecialchars($row['kategori']) ?></p>
+              <p><b>Estimasi Harga:</b> <?= htmlspecialchars($row['estimasi_harga']) ?></p>
+              <p><b>Pesan:</b> <?= nl2br(htmlspecialchars($row['message'])) ?></p>
+            </div>
+            <?php
+        }
     }
+} else {
+    echo "<p>Silakan <a href='login.php'>login</a> untuk melihat wishlist Anda.</p>";
 }
 ?>
 </div>

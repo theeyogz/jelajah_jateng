@@ -1,0 +1,32 @@
+# Database configuration (jangan push kredensial database!)
+db_conf.php
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+error_log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# Environment
+.env
+.env.local
+
+# Upload folder (opsional, jika ada user upload)
+uploads/*
+!uploads/.gitkeep
+
+# Cache
+cache/
+*.cache
